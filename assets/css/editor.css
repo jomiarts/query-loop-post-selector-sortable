@@ -1,0 +1,340 @@
+/* Query Loop Post Selector (Sortable) — Gutenberg Inspector Styles */
+
+.qlpss-selector {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	font-size: 13px;
+}
+
+.qlpss-search-wrap {
+	position: relative;
+}
+
+.qlpss-label {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: #1e1e1e;
+	margin-bottom: 6px;
+}
+
+.qlpss-input-row {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.qlpss-search-input {
+	width: 100%;
+	min-height: 34px;
+	padding: 6px 30px 6px 10px !important;
+	border: 1px solid #949494;
+	border-radius: 3px;
+	font-size: 13px;
+	background: #ffffff;
+	color: #1e1e1e;
+	box-sizing: border-box;
+}
+
+.qlpss-search-input:focus {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+	outline: none;
+}
+
+.qlpss-spinner-wrap {
+	position: absolute;
+	right: 6px;
+	display: inline-flex;
+	align-items: center;
+	pointer-events: none;
+}
+
+.qlpss-spinner-wrap .components-spinner {
+	margin: 0;
+	width: 14px;
+	height: 14px;
+}
+
+.qlpss-dropdown {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	z-index: 100;
+	max-height: 230px;
+	overflow-y: auto;
+	background: #ffffff;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.qlpss-suggestion {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 8px 10px;
+	border: none;
+	border-bottom: 1px solid #f0f0f0;
+	background: #ffffff;
+	color: #1e1e1e;
+	text-align: left;
+	font-size: 12.5px;
+	line-height: 1.35;
+	cursor: pointer;
+	transition: background-color 0.12s ease;
+}
+
+.qlpss-suggestion:last-child {
+	border-bottom: none;
+}
+
+.qlpss-suggestion:hover,
+.qlpss-suggestion.is-active {
+	background: #f0f5ff;
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.qlpss-suggestion-title {
+	flex: 1;
+	min-width: 0;
+	word-break: break-word;
+}
+
+.qlpss-suggestion-meta {
+	flex-shrink: 0;
+	font-size: 11px;
+	font-weight: 600;
+	color: #757575;
+	background: #f3f4f6;
+	padding: 1px 6px;
+	border-radius: 3px;
+}
+
+.qlpss-empty-suggestions {
+	padding: 10px;
+	font-size: 12px;
+	color: #757575;
+	text-align: center;
+}
+
+.qlpss-selected-section {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.qlpss-selected-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.qlpss-selected-heading {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: #1e1e1e;
+}
+
+.qlpss-clear-btn {
+	background: transparent;
+	border: none;
+	padding: 0;
+	font-size: 12px;
+	color: #cc1818;
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.qlpss-clear-btn:hover {
+	color: #9e0f0f;
+}
+
+.qlpss-help-text,
+.qlpss-empty-note {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #757575;
+}
+
+.qlpss-sortable-list {
+	list-style: none;
+	margin: 4px 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.qlpss-sortable-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 7px 7px 6px;
+	background: #ffffff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	cursor: grab;
+	user-select: none;
+	transition: border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+}
+
+.qlpss-sortable-item:hover {
+	border-color: #949494;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.qlpss-sortable-item:active {
+	cursor: grabbing;
+}
+
+.qlpss-sortable-item.is-dragging {
+	opacity: 0.45;
+	background: #f6f7f7;
+	border-style: dashed;
+}
+
+.qlpss-sortable-item.is-drop-before::before,
+.qlpss-sortable-item.is-drop-after::after {
+	content: "";
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	height: 3px;
+	border-radius: 3px;
+	background: var(--wp-admin-theme-color, #3858e9);
+	pointer-events: none;
+}
+
+.qlpss-sortable-item.is-drop-before::before {
+	top: -5px;
+}
+
+.qlpss-sortable-item.is-drop-after::after {
+	bottom: -5px;
+}
+
+.qlpss-drag-handle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: #8c8f94;
+	width: 16px;
+}
+
+.qlpss-sortable-item:hover .qlpss-drag-handle {
+	color: #1e1e1e;
+}
+
+.qlpss-order-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 19px;
+	height: 19px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #1e1e1e;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.qlpss-item-text {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.qlpss-item-title {
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: #1e1e1e;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	word-break: break-word;
+}
+
+.qlpss-item-id {
+	font-size: 10.5px;
+	color: #757575;
+	line-height: 1.2;
+}
+
+.qlpss-item-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.qlpss-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	background: transparent;
+	color: #50575e;
+	cursor: pointer;
+	transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.qlpss-icon-btn:hover:not(:disabled) {
+	background: #f0f0f1;
+	border-color: #dcdcde;
+	color: #1e1e1e;
+}
+
+.qlpss-icon-btn.is-remove:hover:not(:disabled) {
+	background: #fcf0f1;
+	border-color: #f1aeb5;
+	color: #cc1818;
+}
+
+.qlpss-icon-btn:disabled {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+
+.qlpss-icon-btn:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+.qlpss-perpage-notice {
+	padding: 10px;
+	border-radius: 4px;
+	background: #fef8ee;
+	border: 1px solid #f0c33c;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.qlpss-perpage-notice p {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #5c4200;
+}
