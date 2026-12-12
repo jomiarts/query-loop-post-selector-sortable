@@ -1,5 +1,5 @@
 === Query Loop Post Selector (Sortable) ===
-Contributors:      gardengrovelocal
+Contributors:      jomiarts
 Tags:              query loop, query block, select posts, reorder posts, drag and drop
 Requires at least: 6.1
 Tested up to:      6.8
